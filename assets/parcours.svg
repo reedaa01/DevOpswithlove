@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 238" role="img" aria-labelledby="title">
+<title id="title">0 To Hero — Laboratoire DevOps et Cloud, six jours de pratique par semaine</title>
+<defs>
+<linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#091727"/><stop offset="1" stop-color="#132d42"/></linearGradient>
+<pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b2d8ff" opacity=".14"/></pattern>
+<style>
+text{font-family:Consolas,monospace;fill:#a8c8df;font-size:15px}
+.trace{stroke-dasharray:35 440;animation:flow 5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-475}}
+@media(prefers-reduced-motion:reduce){.trace{animation:none}}
+</style>
+<path id="route" d="M478 143H572L636 79H724L788 143H890"/>
+</defs>
+<rect width="960" height="238" rx="18" fill="url(#bg)"/>
+<rect width="960" height="238" rx="18" fill="url(#dots)"/>
+<text x="44" y="54" style="fill:#5eead4;letter-spacing:3px">DEVOPS / CLOUD LAB</text>
+<text x="40" y="135" style="font:bold 72px Arial,sans-serif;fill:#f1f7ff">0 To Hero</text>
+<text x="44" y="192">LUN → SAM   /   1 À 3 H PAR JOUR</text>
+<g stroke-width="4" fill="none" stroke-linecap="round">
+<use href="#route" stroke="#446880"/>
+<use href="#route" stroke="#5eead4" class="trace"/>
+</g>
+<g stroke="#5eead4" stroke-width="3" fill="#10293b">
+<circle cx="478" cy="143" r="8"/><circle cx="636" cy="79" r="8"/><circle cx="788" cy="143" r="8"/><circle cx="890" cy="143" r="8"/>
+</g>
+<g text-anchor="middle"><text x="478" y="180">LINUX</text><text x="636" y="50">PYTHON</text><text x="788" y="180">IaC</text><text x="890" y="180">CLOUD</text></g>
+</svg>
