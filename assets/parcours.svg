@@ -15,7 +15,7 @@ text{font-family:Consolas,monospace;fill:#a8c8df;font-size:15px}
 <rect width="960" height="238" rx="18" fill="url(#dots)"/>
 <text x="44" y="54" style="fill:#5eead4;letter-spacing:3px">DEVOPS / CLOUD LAB</text>
 <text x="40" y="135" style="font:bold 72px Arial,sans-serif;fill:#f1f7ff">0 To Hero</text>
-<text x="44" y="192">LUN → SAM   /   1 À 3 H PAR JOUR</text>
+<text x="44" y="192">LUN → SAM   /   À MON RYTHME</text>
 <g stroke-width="4" fill="none" stroke-linecap="round">
 <use href="#route" stroke="#446880"/>
 <use href="#route" stroke="#5eead4" class="trace"/>

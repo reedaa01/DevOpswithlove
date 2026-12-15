@@ -1,35 +1,45 @@
-# Semaine 01 · Mon premier rapport système
+# Semaine 01 · DevOps pratique
 
-[Accueil](../../README.md) · [Suivi sur deux mois](../../SUIVI.md)
+[Accueil](../../README.md) · [Préparation HackerRank](../../HACKERRANK.md) · [Suivi](../../SUIVI.md)
 
-Du 14 au 19 décembre 2026, je prépare un rapport sur ma VM Kali Linux. Mon objectif du samedi est de pouvoir expliquer en 90 secondes ce que mes observations permettent de conclure.
-
-| Décembre | Mission |
-| --- | --- |
-| [Lundi 14](01-lundi.md) | Observer ma VM |
-| [Mardi 15](02-mardi.md) | Écrire mon premier script Bash |
-| [Mercredi 16](03-mercredi.md) | Analyser des mesures en Python |
-| [Jeudi 17](04-jeudi.md) | Observer les processus Linux |
-| [Vendredi 18](05-vendredi.md) | Analyser un journal de service |
-| [Samedi 19](06-samedi.md) | Présenter mon rapport système |
+Ouvre le README du jour. Crée tes scripts dans le même dossier et exécute-les sous Linux. Garde tes explications en commentaires dans le code. Réponds à la question à voix haute.
 
 ## Journal
 
-Je conserve les livrables à côté des fiches de cette semaine. Chaque soir, je remplace les tirets par mes observations. Si je bloque, je note le point précis et je peux passer à la séance suivante. Je décide quand demander une explication ou une réponse.
+Coche chaque étape en remplaçant `[ ]` par `[x]`. Ajoute « seul » ou « avec aide » si tu veux suivre ton autonomie.
 
-| Jour | Terminé ? | Minutes | Sans aide ? | Oral sans notes ? | Preuve ou blocage |
-| --- | --- | --- | --- | --- | --- |
-| lundi | — | — | — | — | — |
-| mardi | — | — | — | — | — |
-| mercredi | — | — | — | — | — |
-| jeudi | — | — | — | — | — |
-| vendredi | — | — | — | — | — |
-| samedi | — | — | — | — | — |
+### [LUNDI · Linux · Diagnostic et automatisation](01-lundi/README.md)
 
-## Bilan du samedi
+- [ ] Comparer deux états
+- [ ] Identifier les processus les plus gourmands
+- [ ] Entretien oral
 
-- Le contrôle que je sais refaire seul —
-- Le concept que j’ai du mal à expliquer —
-- Ce que je souhaite approfondir avec une nouvelle tâche la semaine prochaine —
+### [MARDI · Bash · Alertes et journaux](02-mardi/README.md)
 
-[Reporter les résultats dans le suivi](../../SUIVI.md)
+- [ ] Filtrer les volumes
+- [ ] Classer les services en erreur
+- [ ] Entretien oral
+
+### [MERCREDI · Examen blanc · Bash et Python](03-mercredi/README.md)
+
+- [ ] Vérifier une livraison
+- [ ] Trouver la plus longue panne
+- [ ] Entretien oral
+
+### [JEUDI · Python · Données et algorithmique](04-jeudi/README.md)
+
+- [ ] Repérer les doublons
+- [ ] Détecter une rafale d’erreurs
+- [ ] Entretien oral
+
+### [VENDREDI · Git et CI/CD · Livraison reproductible](05-vendredi/README.md)
+
+- [ ] Détecter les services modifiés
+- [ ] Bloquer une livraison incomplète
+- [ ] Entretien oral
+
+### [SAMEDI · Simulation d’entretien · Incident de déploiement](06-samedi/README.md)
+
+- [ ] Vérifier la santé d’une version
+- [ ] Choisir une version déployable
+- [ ] Entretien oral

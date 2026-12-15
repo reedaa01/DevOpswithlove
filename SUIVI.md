@@ -2,19 +2,19 @@
 
 [Accueil](README.md) · [Journal de la semaine 1](semaines/01/README.md#journal)
 
-Chaque samedi, je reporte les totaux de mon journal. Un tiret indique une donnée encore inconnue. Je compte une séance terminée quand le livrable de base est prêt et que j’ai tenté la question orale. Les défis sont facultatifs.
+Chaque samedi, je reporte les totaux de mon journal. Un tiret indique une donnée encore inconnue. Je compte une séance terminée quand les exercices du jour sont cochés et que j’ai tenté la question orale.
 
-| Semaine | Séances /6 | Temps total | Livrables faits sans aide /6 | Réponses sans notes /6 | Preuve ou difficulté à revoir |
-| --- | --- | --- | --- | --- | --- |
-| [01](semaines/01/README.md) | — | — | — | — | — |
-| 02 | — | — | — | — | — |
-| 03 | — | — | — | — | — |
-| 04 | — | — | — | — | — |
-| 05 | — | — | — | — | — |
-| 06 | — | — | — | — | — |
-| 07 | — | — | — | — | — |
-| 08 | — | — | — | — | — |
-| 09 | — | — | — | — | — |
+| Semaine | Séances /6 | Jours sans aide /6 | Réponses sans notes /6 | Preuve ou difficulté à revoir |
+| --- | --- | --- | --- | --- |
+| [01](semaines/01/README.md) | — | — | — | — |
+| 02 | — | — | — | — |
+| 03 | — | — | — | — |
+| 04 | — | — | — | — |
+| 05 | — | — | — | — |
+| 06 | — | — | — | — |
+| 07 | — | — | — | — |
+| 08 | — | — | — | — |
+| 09 | — | — | — | — |
 
 ## Mes repères
 
@@ -32,17 +32,17 @@ Je note mon autonomie sur une tâche comparable à chaque bilan. **0** signifie 
 | CI/CD · justifier les étapes et les tests | — | — | — |
 | Terraform et Ansible · reproduire un environnement | — | — | — |
 | Azure · justifier un choix d’architecture | — | — | — |
-| Entretien · répondre clairement en 90 secondes | — | — | — |
+| Entretien · répondre clairement | — | — | — |
 
 ## Bilan du 9 janvier
 
-- Séances terminées sur 24 et heures cumulées —
+- Séances terminées sur 24 —
 - Ce que je fais désormais seul, avec une preuve —
 - Une difficulté que je veux retravailler —
 
 ## Bilan du 13 février
 
-- Séances terminées sur 54 et heures cumulées —
+- Séances terminées sur 54 —
 - Évolution depuis janvier, avec deux exemples concrets —
 - Projet que je peux présenter en entretien —
 - Prochaine compétence à approfondir —

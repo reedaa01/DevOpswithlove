@@ -6,17 +6,11 @@
 
 Mon objectif pour le PFE est de savoir réaliser une tâche d’infrastructure en autonomie, vérifier le résultat et expliquer mes choix en entretien.
 
-**[Commencer lundi](semaines/01/01-lundi.md)** · [Voir la semaine 1](semaines/01/README.md) · [Suivre mes progrès](SUIVI.md) · [Consulter le plan](#plan)
+**[Commencer lundi](semaines/01/01-lundi/README.md)** · [Plan HackerRank](HACKERRANK.md) · [Voir la semaine 1](semaines/01/README.md) · [Suivre mes progrès](SUIVI.md) · [Consulter le plan](#plan)
 
 ## Ma routine
 
-| Temps disponible | Travail du jour |
-| --- | --- |
-| 1 h | 15 min de logique ou de code, 35 min de labo, 10 min pour expliquer et consigner le résultat |
-| 2 h | J’ajoute le premier défi et je teste mon travail sur un autre cas |
-| 3 h | J’ajoute le deuxième défi et je refais une étape sans mes notes |
-
-Le samedi, je réunis les travaux de la semaine dans une démonstration et je fais le bilan. Je garde mes essais, même incomplets. Pour obtenir de l’aide, je précise le point à expliquer ou la tâche dont je veux la réponse.
+Chaque dossier du jour contient un README avec deux exercices et une question d’entretien. Je crée mes scripts à côté du README, je les teste sous Linux et je commente mes choix dans le code. Je coche les exercices terminés dans le journal de la semaine.
 
 ## Plan
 
@@ -24,7 +18,7 @@ Les dates de janvier et février sont en 2027. Les thèmes restent adaptables au
 
 | Semaine | Dates | Thème | Ce que je veux savoir montrer |
 | --- | --- | --- | --- |
-| [01](semaines/01/README.md) | 14–19 déc. | Linux, Bash, Python | Un rapport local sur l’état d’une machine |
+| [01](semaines/01/README.md) | 14–19 déc. | Linux, Bash, Python, Git et CI/CD | Un examen blanc et une décision de livraison argumentée |
 | 02 | 21–26 déc. | Réseau, DNS, HTTP | Un diagnostic de disponibilité expliqué à partir d’observations |
 | 03 | 28 déc.–2 janv. | Docker, Compose, Git | Une application locale reproductible et documentée |
 | 04 | 4–9 janv. | CI/CD et tests | Une chaîne de vérification dont je sais expliquer les échecs |
