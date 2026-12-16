@@ -1,37 +1,52 @@
-![0 To Hero — Laboratoire DevOps et Cloud](assets/parcours.svg)
+![DevOps with Love — Infrastructure and automation](assets/parcours.svg)
 
-# 0 To Hero · Mon laboratoire DevOps et Cloud
+# DevOps with Love
 
-**Du 14 décembre 2026 au 13 février 2027** · 9 semaines · 54 séances possibles · Dimanche libre
+A collection of hands-on DevOps labs organized by technology. The first four labs use Bash to inspect a Linux host and turn service logs into short reports.
 
-Mon objectif pour le PFE est de savoir réaliser une tâche d’infrastructure en autonomie, vérifier le résultat et expliquer mes choix en entretien.
+## Run a lab
 
-**[Commencer lundi](semaines/01/01-lundi/README.md)** · [Plan HackerRank](HACKERRANK.md) · [Voir la semaine 1](semaines/01/README.md) · [Suivre mes progrès](SUIVI.md) · [Consulter le plan](#plan)
+From the repository root, try the HTTP error report with sample data. It reads from standard input, counts 5xx responses and ranks up to three services by error count.
 
-## Ma routine
+```bash
+printf 'api 503\nweb 200\napi 500\ncache 502\n' | bash 03-Bash/log-analysis/erreurs.sh
+```
 
-Chaque dossier du jour contient un README avec deux exercices et une question d’entretien. Je crée mes scripts à côté du README, je les teste sous Linux et je commente mes choix dans le code. Je coche les exercices terminés dans le journal de la semaine.
+Expected output
 
-## Plan
+```text
+api 2
+cache 1
+```
 
-Les dates de janvier et février sont en 2027. Les thèmes restent adaptables au démarrage du PFE. Les exercices sont préparés une semaine à la fois.
+## Bash scripts
 
-| Semaine | Dates | Thème | Ce que je veux savoir montrer |
-| --- | --- | --- | --- |
-| [01](semaines/01/README.md) | 14–19 déc. | Linux, Bash, Python, Git et CI/CD | Un examen blanc et une décision de livraison argumentée |
-| 02 | 21–26 déc. | Réseau, DNS, HTTP | Un diagnostic de disponibilité expliqué à partir d’observations |
-| 03 | 28 déc.–2 janv. | Docker, Compose, Git | Une application locale reproductible et documentée |
-| 04 | 4–9 janv. | CI/CD et tests | Une chaîne de vérification dont je sais expliquer les échecs |
-| 05 | 11–16 janv. | Terraform | Une infrastructure locale que je peux recréer |
-| 06 | 18–23 janv. | Azure et architecture | Un schéma Azure argumenté et ses limites de validation hors ligne |
-| 07 | 25–30 janv. | Ansible | Une configuration Linux reproductible |
-| 08 | 1–6 févr. | Kubernetes et supervision | Un diagnostic de service dans un petit cluster local |
-| 09 | 8–13 févr. | Projet de synthèse | Une démonstration de bout en bout et un entretien blanc |
+Run these scripts with Bash on Linux. The host diagnostics use Linux process data and GNU utilities.
 
-Chaque semaine, je continue Python, l’algorithmique et l’expression orale en français et en anglais. Je change les données, le problème et le livrable. Je compare mes résultats après quatre semaines, puis après deux mois.
+| Lab | What it does |
+| --- | --- |
+| System snapshot · [Original](03-Bash/system-monitoring/releve.sh) · [Reference](03-Bash/system-monitoring/reference/releve.sh) | Inspect host resources or capture a single semicolon-separated record with the reference script. |
+| [Process analysis](03-Bash/process-analysis/processus.sh) | Rank the five processes with the largest resident memory usage. |
+| [Disk alerts](03-Bash/disk-monitoring/volumes.sh) | Read volume names and usage percentages, then report volumes at or above 80%. |
+| [HTTP error report](03-Bash/log-analysis/erreurs.sh) | Count server errors by service and break ties alphabetically. |
 
-## Mon environnement
+## Lab directory
 
-Windows, Intel Core i7 série U de 10ᵉ génération, 16 Go de RAM et environ 150 Go libres. Je commence dans ma VM Kali Linux sous VirtualBox. La première semaine se déroule en local, avec des données fictives, sans abonnement Azure ni nouvelle VM.
+Bash contains the current scripts. The other directories reserve space for upcoming labs.
 
-Je conserve uniquement des exemples anonymisés dans mes livrables. Les journaux réels, identifiants et secrets restent hors du dépôt.
+| Domain | Focus |
+| --- | --- |
+| [Linux](01-Linux/) | Processes, storage and system services |
+| [Networking](02-Networking/) | DNS, routing and HTTP diagnostics |
+| [Bash](03-Bash/) | System snapshots, disk alerts and HTTP error reports |
+| [Python](04-Python/) | Automation, data processing and APIs |
+| [Git](05-Git/) | Branching, merge conflicts and recovery |
+| [Docker](06-Docker/) | Images, networks and persistent storage |
+| [Cloud](07-Cloud/) | Azure infrastructure and identity |
+| [Terraform](08-Terraform/) | Modules, state and infrastructure changes |
+| [Ansible](09-Ansible/) | Configuration management and repeatable deployments |
+| [Kubernetes](10-Kubernetes/) | Workloads, scheduling and service discovery |
+| [CI/CD](11-CI-CD/) | Builds, tests and release pipelines |
+| [Monitoring](12-Monitoring/) | Metrics, dashboards and alerts |
+| [Security](13-Security/) | Access control, secrets and hardening |
+| [Troubleshooting](14-Troubleshooting/) | Incident investigation across services |
