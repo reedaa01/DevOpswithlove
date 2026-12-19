@@ -3,7 +3,7 @@ set -euo pipefail
 export LC_ALL=C
 
 # Compter uniquement les lignes valides avec un code de 500 à 599.
-awk '
+df -P | awk '
     NF == 2 && $1 ~ /^[a-z]+$/ && $2 ~ /^5[0-9][0-9]$/ {
         erreurs[$1]++
     }
