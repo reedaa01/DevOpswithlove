@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrderLab · Café</title>
+<style>
+body{background:#f7f3eb;color:#173c35;font:17px system-ui;margin:6vh auto;padding:0 5%;max-width:760px}
+header,li,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:2px solid;padding-bottom:16px}nav{flex-wrap:wrap}
+h1{font:clamp(38px,7vw,66px) Georgia;margin:48px 0 22px}
+button{background:#174b41;color:white;flex:1;padding:23px 8px;border:0;border-radius:12px;font:bold 17px system-ui;cursor:pointer}
+button:hover{background:#985029}a{color:inherit}ol{padding:0}li{padding:16px 0;border-bottom:1px solid #ced5ca}
+small{color:#586761}output{display:block;margin:16px 0;color:#91441d}
+</style>
+<header><strong>OrderLab / Café</strong><nav><a href="/health">Santé</a><a href="/metrics">Métriques</a></nav></header>
+<h1>Nouvelle commande</h1>
+<nav><button>Espresso</button><button>Latte</button><button>Mocha</button></nav>
+<output id="message"></output>
+<h2>Dernières commandes</h2><ol id="orders"></ol>
+<script>
+async function refresh(){
+ const response=await fetch('/orders');
+ if(!response.ok) throw Error();
+ const rows=await response.json();
+ orders.replaceChildren();
+ if(!rows.length) orders.textContent='Choisis une boisson pour commencer.';
+ for(const row of rows){
+  const li=document.createElement('li'), time=document.createElement('small');
+  time.textContent=row.created+' UTC';
+  li.append('#'+row.id+' · '+row.product,time);
+  orders.append(li);
+ }
+}
+for(const button of document.querySelectorAll('button')) button.onclick=async()=>{
+ try{
+  const response=await fetch('/orders?product='+button.textContent,{method:'POST',headers:{'X-Order-Lab':'1'}});
+  if(!response.ok) throw Error();
+  message.textContent='Commande #'+(await response.json()).id+' enregistrée';
+  await refresh();
+ }catch{message.textContent='Erreur de connexion ou de commande.'}
+};
+refresh().catch(()=>message.textContent='Service indisponible');
+</script></html>
