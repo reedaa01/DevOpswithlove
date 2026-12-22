@@ -1,0 +1,29 @@
+---
+- name: Download official K3s installer
+  ansible.builtin.get_url:
+    url: https://get.k3s.io
+    dest: /usr/local/sbin/orderlab-k3s-install
+    mode: '0700'
+    force: false
+
+- name: Install K3s with its own containerd and no ingress or load balancer
+  ansible.builtin.command:
+    cmd: /usr/local/sbin/orderlab-k3s-install server --disable traefik --disable servicelb
+    creates: /etc/systemd/system/k3s.service
+  when: not ansible_check_mode
+
+- name: Start K3s
+  ansible.builtin.systemd_service:
+    name: k3s
+    state: started
+    enabled: true
+  when: not ansible_check_mode
+
+- name: Check that the Kubernetes node is Ready
+  ansible.builtin.command: k3s kubectl wait --for=condition=Ready nodes --all --timeout=60s
+  register: ready
+  changed_when: false
+  until: ready.rc == 0
+  retries: 5
+  delay: 5
+  when: not ansible_check_mode

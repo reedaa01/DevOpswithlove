@@ -1,0 +1,50 @@
+---
+- name: Prepare the OrderLab Ubuntu VM
+  hosts: servers
+  become: true
+  tasks:
+    - name: Confirm Ubuntu and existing Docker filesystem
+      ansible.builtin.command: blkid -s TYPE -o value /dev/ubuntu-vg/docker-lv
+      register: filesystem
+      check_mode: false
+      changed_when: false
+      failed_when: filesystem.rc != 0 or filesystem.stdout != 'ext4' or ansible_facts.distribution != 'Ubuntu'
+      tags: always
+
+    - name: Ensure the existing volume is mounted before installing services
+      ansible.posix.mount:
+        path: /var/lib/docker
+        src: /dev/ubuntu-vg/docker-lv
+        fstype: ext4
+        opts: defaults
+        state: mounted
+      tags: always
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/orderlab
+        state: directory
+        owner: devops
+        group: devops
+        mode: '0755'
+      tags: always
+
+    - name: Install common tools
+      ansible.builtin.apt:
+        name: [git, curl, ca-certificates]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      tags: always
+
+    - name: Install Docker Engine and Compose
+      ansible.builtin.import_tasks: docker.yml
+      tags: [docker, jenkins]
+
+    - name: Run Jenkins
+      ansible.builtin.import_tasks: jenkins.yml
+      tags: jenkins
+
+    - name: Install single-node Kubernetes
+      ansible.builtin.import_tasks: kubernetes.yml
+      tags: kubernetes

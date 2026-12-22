@@ -1,0 +1,35 @@
+---
+- name: Install Jenkins Compose configuration
+  ansible.builtin.copy:
+    dest: /opt/orderlab-jenkins.yml
+    mode: '0644'
+    content: |
+      services:
+        jenkins:
+          image: jenkins/jenkins:lts-jdk21
+          restart: unless-stopped
+          ports:
+            - "8080:8080"
+          mem_limit: 1280m
+          environment:
+            JAVA_OPTS: "-Xms128m -Xmx640m"
+          volumes:
+            - jenkins_home:/var/jenkins_home
+      volumes:
+        jenkins_home: {}
+
+- name: Start Jenkins with persistent storage
+  ansible.builtin.command: docker compose -p orderlab -f /opt/orderlab-jenkins.yml up -d
+  register: compose
+  changed_when: "'Started' in compose.stderr or 'Created' in compose.stderr or 'Recreated' in compose.stderr"
+  when: not ansible_check_mode
+
+- name: Wait for Jenkins login
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8080/login
+    status_code: 200
+  register: login
+  retries: 36
+  delay: 5
+  until: login.status == 200
+  when: not ansible_check_mode
