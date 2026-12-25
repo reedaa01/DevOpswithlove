@@ -30,6 +30,31 @@
     state: present
   when: not ansible_check_mode
 
+- name: Configure containerd persistent data on the Docker LVM volume
+  ansible.builtin.lineinfile:
+    path: /etc/containerd/config.toml
+    regexp: '^\s*#?\s*root\s*='
+    line: 'root = "/var/lib/docker/containerd-data"'
+    backup: true
+  register: containerd_root_config
+  when: not ansible_check_mode
+
+- name: Restart containerd after changing its data root
+  ansible.builtin.systemd_service:
+    name: containerd
+    state: restarted
+  when:
+    - not ansible_check_mode
+    - containerd_root_config.changed
+
+- name: Restart Docker after changing its containerd data root
+  ansible.builtin.systemd_service:
+    name: docker
+    state: restarted
+  when:
+    - not ansible_check_mode
+    - containerd_root_config.changed
+
 - name: Enable Docker
   ansible.builtin.systemd_service:
     name: docker
